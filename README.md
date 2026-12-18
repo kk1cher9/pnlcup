@@ -5,7 +5,7 @@
 1. Залий у проєкт усі файли з цієї папки: `index.html`, `ak.webp`, `ak_model.json` і папку `api` (у ній `state.js`).
 2. У Vercel відкрий проєкт → **Storage** → **Create Database** → **Upstash for Redis** (безкоштовний план) → підключи до цього проєкту.
    Vercel сам додасть змінні `KV_REST_API_URL` і `KV_REST_API_TOKEN`.
-3. **Settings → Environment Variables** → додай `ADMIN_PASSWORD` — свій пароль організатора (довгий, не кажи нікому).
+3. Пароль організатора вже прописаний у `api/state.js`. Щоб змінити його без коду — додай `ADMIN_PASSWORD` у **Settings → Environment Variables**.
 4. **Deployments → Redeploy**, щоб змінні підхопилися.
 5. На сайті натисни **«Організатор»** угорі, введи пароль. Усі, хто відкриває сайт, бачать зміни протягом ~5 секунд.
 

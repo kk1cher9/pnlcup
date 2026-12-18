@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const KEY = 'pnl-cup-state';
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const PASS = process.env.ADMIN_PASSWORD || '';
+const PASS = process.env.ADMIN_PASSWORD || '10203040'; // пароль організатора (змінна ADMIN_PASSWORD у Vercel має пріоритет)
 
 async function redis(cmd) {
   const r = await fetch(URL_, {
