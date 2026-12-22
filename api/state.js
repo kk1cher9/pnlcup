@@ -25,6 +25,13 @@ function passOk(p) {
   return crypto.timingSafeEqual(a, b);
 }
 
+function valid20(s) {
+  if (!s || typeof s !== 'object' || !Array.isArray(s.names) || s.names.length !== 20) return false;
+  if (!s.sc || typeof s.sc !== 'object') return false;
+  if (!s.names.every(n => typeof n === 'string' && n.length <= 40)) return false;
+  return JSON.stringify(s).length < 20000;
+}
+
 function validState(s) {
   if (!s || typeof s !== 'object' || !Array.isArray(s.teams) || s.teams.length !== 10) return false;
   if (!s.sc || typeof s.sc !== 'object') return false;
@@ -35,9 +42,12 @@ function validState(s) {
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (!URL_ || !TOKEN) return res.status(503).json({ error: 'storage not configured' });
+  const big = /[?&]cup=20(&|$)/.test(req.url || ''); // друга сітка, на 20
+  const key = big ? 'pnl-cup20-state' : KEY;
+  const valid = big ? valid20 : validState;
   try {
     if (req.method === 'GET') {
-      const v = await redis(['GET', KEY]);
+      const v = await redis(['GET', key]);
       return res.status(200).json({ state: v ? JSON.parse(v) : null });
     }
     if (req.method === 'POST') {
@@ -48,8 +58,8 @@ module.exports = async (req, res) => {
         return res.status(401).json({ error: 'wrong password' });
       }
       if (body.check) return res.status(200).json({ ok: true });
-      if (!validState(body.state)) return res.status(400).json({ error: 'bad state' });
-      await redis(['SET', KEY, JSON.stringify(body.state)]);
+      if (!valid(body.state)) return res.status(400).json({ error: 'bad state' });
+      await redis(['SET', key, JSON.stringify(body.state)]);
       return res.status(200).json({ ok: true });
     }
     res.setHeader('Allow', 'GET, POST');

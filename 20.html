@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ПНЛ CS2 CUP 20 — сітка</title>
+<meta name="claude:search" content="Сітка турніру з CS2 на 20 учасників на вибування, українською, в чорно-червоному стилі. Організатор вписує назви й рахунок, переможці проходять далі, нижче таблиця положення.">
+<style>
+:root{color-scheme:dark;--bg:#09090c;--sf:#131318;--sf2:#1b1b22;--ink:#f2f2f5;--mut:#8d8f9c;--ln:#25252d;--rd:#e3122f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:1400px;margin:auto;padding:16px}
+h1{font-size:clamp(28px,6vw,56px);margin:8px 0}h1 span,h2{color:var(--rd)}
+.mut{color:var(--mut)}
+button{font:inherit;font-weight:700;color:#fff;background:var(--rd);border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+input{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--sf2);border:1px solid var(--ln);border-radius:8px;height:38px;padding:0 8px;width:100%}
+input:focus{outline:2px solid var(--rd)}
+input:disabled{opacity:1;background:transparent;border-color:transparent}
+.scroll{overflow-x:auto}
+#br{display:grid;grid-template-columns:repeat(5,minmax(230px,1fr));gap:14px}
+.col{display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+h3{margin:0;font-size:12px;text-transform:uppercase;color:var(--mut);border-left:3px solid var(--rd);padding-left:8px}
+.m{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:6px;display:grid;gap:5px}
+.r{display:grid;grid-template-columns:22px 1fr 52px;gap:5px;align-items:center;border-left:3px solid transparent;padding-left:4px}
+.r small{color:var(--mut)}
+.r.w{border-color:var(--rd);background:rgba(227,18,47,.18);border-radius:8px}.r.l{opacity:.45}
+table{width:100%;border-collapse:collapse;background:var(--sf)}
+td,th{padding:9px 8px;border-bottom:1px solid var(--ln);text-align:left}
+@media(max-width:760px){#br{display:flex;flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+<h1>ПНЛ <span>CS2</span> CUP · 20</h1>
+<p class="mut" id="info">Завантаження…</p>
+<p><a href="/" style="color:var(--mut)">← Сітка на 10 команд</a></p>
+<p><button id="draw" hidden>Жеребкування</button> <button id="org" hidden>Організатор</button></p>
+<form id="login" hidden><p><input id="pw" type="password" placeholder="Пароль організатора" aria-label="Пароль" style="max-width:260px"> <button>Увійти</button></p></form>
+<div class="scroll"><div id="br"></div></div>
+<h2>Положення</h2>
+<table><thead><tr><th>#</th><th>Команда</th><th>П</th><th>Статус</th></tr></thead><tbody id="tb"></tbody></table>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={names:Array.from({length:20},(_,i)=>'Команда '+(i+1)),sc:{}},EDIT=false,doc=null,timer=0;
+const M={},R=[[],[],[],[],[]];
+const add=(c,id,a,b)=>{M[id]=[a,b];R[c].push(id)};
+[[12,19],[13,18],[14,17],[15,16]].forEach((p,i)=>add(0,'p'+i,...p));
+[[0,'p3'],[7,8],[3,'p0'],[4,11],[1,'p2'],[6,9],[2,'p1'],[5,10]].forEach((p,i)=>add(1,'e'+i,...p));
+for(let i=0;i<4;i++)add(2,'q'+i,'e'+2*i,'e'+(2*i+1));
+add(3,'s0','q0','q1');add(3,'s1','q2','q3');add(4,'f','s0','s1');add(4,'t','-s0','-s1');
+function side(x){if(typeof x==='number')return x;return x[0]==='-'?res(x.slice(1),1):res(x,0)}
+function res(id,loser){const[a,b]=M[id].map(side),s=S.sc[id];if(a==null||b==null||!s||s[0]==null||s[1]==null||s[0]===s[1])return null;return(s[0]>s[1])!==!!loser?a:b}
+function render(){
+  const f=document.activeElement?.id;
+  $('#br').innerHTML=['Відбір','1/8 фіналу','Чвертьфінал','Півфінал','Фінал і 3 місце'].map((t,c)=>`<div class="col"><h3>${t}</h3>${R[c].map(id=>{const w=res(id,0),ids=M[id].map(side);return `<div class="m">${id==='t'?'<small class="mut">Матч за 3 місце</small>':''}${ids.map((n,j)=>n==null?'<div class="r"><small></small><span class="mut">чекає переможця</span></div>':`<div class="r ${w==null?'':w===n?'w':'l'}"><small>${n+1}</small><input id="n-${id}-${j}" data-n="${n}" maxlength="24" value="${esc(S.names[n])}" aria-label="Назва" ${EDIT?'':'disabled'}><input id="s-${id}-${j}" data-m="${id}" data-j="${j}" inputmode="numeric" maxlength="2" value="${S.sc[id]?.[j]??''}" aria-label="Рахунок" ${EDIT&&ids[0]!=null&&ids[1]!=null?'':'disabled'}></div>`).join('')}</div>`}).join('')}</div>`).join('');
+  const T=S.names.map((n,i)=>({n,i,w:0,st:'У грі',k:0}));
+  for(const id in M){const w=res(id,0);if(w==null)continue;T[w].w++;const l=res(id,1);if(id!=='s0'&&id!=='s1')T[l].st='Вибув'}
+  [['f',0,'Чемпіон',99],['f',1,'2 місце',98],['t',0,'3 місце',97],['t',1,'4 місце',96]].forEach(([m,l,t,k])=>{const x=res(m,l);if(x!=null){T[x].st=t;T[x].k=k}});
+  $('#tb').innerHTML=T.sort((a,b)=>b.k-a.k||b.w-a.w||a.i-b.i).map((t,p)=>`<tr><td>${p+1}</td><td>${esc(t.n)}</td><td>${t.w}</td><td>${t.st}</td></tr>`).join('');
+  $('#draw').hidden=!EDIT;
+  if(f){const el=document.getElementById(f);el?.focus()}
+}
+function save(){clearTimeout(timer);timer=setTimeout(()=>{timer=0;doc.set(S).catch(()=>$('#info').textContent='Не вдалося зберегти')},400)}
+$('#br').addEventListener('change',e=>{const d=e.target.dataset;if(!EDIT)return;
+  if(d.n)S.names[d.n]=e.target.value.trim()||'Команда '+(+d.n+1);
+  else{const s=S.sc[d.m]||[null,null],v=e.target.value.replace(/\D/g,'');s[d.j]=v===''?null:+v;S.sc[d.m]=s}
+  save();setTimeout(render)});
+$('#draw').addEventListener('click',e=>{const b=e.target;if(Object.keys(S.sc).length&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Рахунок зітреться. Натисни ще раз';return}
+  for(let i=19;i>0;i--){const j=Math.random()*(i+1)|0;[S.names[i],S.names[j]]=[S.names[j],S.names[i]]}
+  S.sc={};delete b.dataset.ok;b.textContent='Жеребкування';save();render()});
+render();
+// сайт на Vercel: спільне сховище через /api/state, вхід за паролем
+const API='/api/state?cup=20',PK='pnl-cup-org';
+let PASS=null,last='';
+const post=(p,body)=>fetch(API,{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':p},body:JSON.stringify(body)});
+function mode(){$('#org').textContent=EDIT?'Вийти':'Організатор';$('#info').textContent=EDIT?'Режим організатора: вписуй назви й рахунок':'20 учасників · сітка на вибування';render()}
+async function load(){if(timer)return;try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw 0;const{state}=await r.json();const t=JSON.stringify(state);if(state&&state.names&&t!==last&&!(EDIT&&document.activeElement?.tagName==='INPUT')){last=t;S=state;render()}}catch(e){$('#info').textContent='Не вдалося завантажити результати'}}
+async function enter(p){const r=await post(p,{check:true});if(!r.ok)return false;PASS=p;EDIT=true;try{localStorage.setItem(PK,p)}catch(e){}$('#login').hidden=true;mode();return true}
+async function web(){
+  doc={set:async s=>{const r=await post(PASS,{state:s});if(!r.ok)throw 0}};
+  $('#org').hidden=false;
+  $('#org').onclick=()=>{if(EDIT){EDIT=false;PASS=null;try{localStorage.removeItem(PK)}catch(e){}mode()}else{$('#login').hidden=false;$('#pw').focus()}};
+  $('#login').onsubmit=async e=>{e.preventDefault();const ok=await enter($('#pw').value);$('#pw').value='';if(!ok)$('#info').textContent='Невірний пароль'};
+  mode();await load();
+  let p=null;try{p=localStorage.getItem(PK)}catch(e){}
+  if(p)await enter(p);
+  setInterval(()=>{if(!document.hidden&&!EDIT)load()},5000);
+}
+web();
+</script>
+</body>
+</html>
