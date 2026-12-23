@@ -34,15 +34,30 @@ h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;font-weight:700;line-height:1.
 .champ{align-self:center;text-align:center;padding:22px 12px;border-radius:18px;background:linear-gradient(160deg,#ff4b62,var(--rd) 60%,#a10019);color:#fff;position:relative;z-index:1;box-shadow:0 14px 40px rgba(227,18,47,.3);min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}
 .champ .cup{font-size:36px}.champ small{font-weight:800;color:rgba(255,255,255,.85)}.champ b{font:800 18px Unbounded,sans-serif;overflow-wrap:anywhere}
 .third{width:250px;margin:0;position:absolute;left:1280px;top:532px;z-index:1}
-.third .m{width:100%}.tablebox{overflow-x:auto}table{width:100%;border-collapse:separate;border-spacing:0 6px;min-width:460px}th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:left;padding:7px 10px}td{padding:12px 10px;background:var(--sf);border-block:1px solid var(--line);font-weight:700}td:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px;color:var(--mut);width:45px}td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0}.leadrow td{background:var(--rdbg);border-color:rgba(227,18,47,.4)}.leadrow td:first-child{color:var(--rd)}.team-edit{display:block;width:min(100%,420px);height:36px;padding:0 8px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--ink);font-size:14px;font-weight:800}.team-edit:hover{border-color:var(--line);background:var(--sf2)}.team-edit:focus{border-color:var(--rd);background:var(--sf2);outline:0;box-shadow:0 0 0 3px var(--rdbg)}.status{font-size:11px;font-weight:900;border-radius:999px;padding:4px 9px;background:var(--sf2);color:var(--mut)}.status.live{background:var(--rdbg);color:#ff6478}.status.gold{background:var(--rd);color:#fff}.footer{padding:25px 0 40px;color:var(--mut);font-size:12px}.footin{display:flex;justify-content:space-between;gap:12px}.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(0,0,0,.72);backdrop-filter:blur(7px);padding:16px}.modal[hidden],button[hidden]{display:none}.mbox{width:min(420px,100%);padding:25px;border-radius:18px;background:var(--sf);border:1px solid var(--line);border-top:4px solid var(--rd)}.mbox h3{margin:0 0 8px;font-size:20px}.mbox input{margin:10px 0}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mut{color:var(--mut)}
-@media(max-width:760px){.bwrap{min-width:1880px}.scroll{overflow-y:hidden}.topin{min-height:60px;flex-wrap:wrap;gap:8px;padding-block:9px}.topin nav{order:3;flex-basis:100%}.tools{margin-left:auto}.mode{display:none}.hero{padding-top:32px}.kpi{gap:7px}.kpi div{padding:11px}.kpi b{font-size:19px}.kpi span{font-size:9px}.v{padding:27px 0}.footin{flex-direction:column}.br{min-width:1880px}}
+.third .m{width:100%}.tablebox{overflow-x:auto}table{width:100%;border-collapse:separate;border-spacing:0 6px;min-width:460px}th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:left;padding:7px 10px}td{padding:12px 10px;background:var(--sf);border-block:1px solid var(--line);font-weight:700}td:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px;color:var(--mut);width:45px}td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0}.leadrow td{background:var(--rdbg);border-color:rgba(227,18,47,.4)}.leadrow td:first-child{color:var(--rd)}.team-edit{display:block;width:min(100%,420px);height:36px;padding:0 8px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--ink);font-size:14px;font-weight:800}.team-edit:hover{border-color:var(--line);background:var(--sf2)}.team-edit:focus{border-color:var(--rd);background:var(--sf2);outline:0;box-shadow:0 0 0 3px var(--rdbg)}.status{font-size:11px;font-weight:900;border-radius:999px;padding:4px 9px;background:var(--sf2);color:var(--mut)}.status.live{background:var(--rdbg);color:#ff6478}.status.gold{background:var(--rd);color:#fff}
+.map-pool{padding:34px 0 42px;border-bottom:1px solid var(--line)}
+.map-pool h2{font-size:clamp(21px,3vw,30px);margin:0 0 10px}
+.map-pool h2:before{content:"";display:inline-block;width:5px;height:25px;background:var(--rd);border-radius:4px;margin-right:12px;vertical-align:-4px}
+.map-pool-lead{color:var(--mut);font-size:13px;margin:0 0 22px}
+.map-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.map-card{position:relative;display:block;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#17171e,#101015);text-decoration:none;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .2s,border-color .2s,box-shadow .2s}
+.map-card:hover{transform:translateY(-3px);border-color:rgba(227,18,47,.7);box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.map-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#17171e;transition:transform .35s}
+.map-card:hover img{transform:scale(1.035)}
+.map-card span{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;font:800 14px Unbounded,Manrope,sans-serif;letter-spacing:.02em}
+.map-card span:after{content:"↗";color:var(--rd2);font:800 16px Manrope,sans-serif}
+.map-credit{margin:14px 0 0;color:var(--mut);font-size:11px}
+.map-credit a{color:#ff7183;text-decoration:none}.map-credit a:hover{text-decoration:underline}
+.footer{padding:25px 0 40px;color:var(--mut);font-size:12px}.footin{display:flex;justify-content:space-between;gap:12px}.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(0,0,0,.72);backdrop-filter:blur(7px);padding:16px}.modal[hidden],button[hidden]{display:none}.mbox{width:min(420px,100%);padding:25px;border-radius:18px;background:var(--sf);border:1px solid var(--line);border-top:4px solid var(--rd)}.mbox h3{margin:0 0 8px;font-size:20px}.mbox input{margin:10px 0}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mut{color:var(--mut)}
+@media(max-width:980px){.map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.map-grid{grid-template-columns:1fr}.map-card span{padding:12px 14px}.map-pool{padding:27px 0 34px}.bwrap{min-width:1880px}.scroll{overflow-y:hidden}.topin{min-height:60px;flex-wrap:wrap;gap:8px;padding-block:9px}.topin nav{order:3;flex-basis:100%}.tools{margin-left:auto}.mode{display:none}.hero{padding-top:32px}.kpi{gap:7px}.kpi div{padding:11px}.kpi b{font-size:19px}.kpi span{font-size:9px}.v{padding:27px 0}.footin{flex-direction:column}.br{min-width:1880px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap topin">
   <a class="logo" href="/">ПНЛ <span>CS2</span> CUP</a>
-  <nav><a href="#bracket">Сітка</a><a href="#table">Положення</a></nav>
+  <nav><a href="#bracket">Сітка</a><a href="#table">Положення</a><a href="#map-pool">MAP POOL</a></nav>
   <div class="tools"><span class="mode" id="mode">Лише перегляд</span><button id="org">Організатор</button></div>
 </div></header>
 <section class="hero"><div class="wrap">
@@ -58,6 +73,34 @@ h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;font-weight:700;line-height:1.
   <form id="login" class="mbox" hidden style="margin-top:14px"><h3>Вхід організатора</h3><input id="pw" type="password" placeholder="Пароль організатора" aria-label="Пароль"><div class="row"><button class="primary">Увійти</button><button type="button" id="cancel">Скасувати</button></div></form>
   </section>
   <section class="v" id="table"><h2>Положення команд</h2><div class="tablebox"><table><thead><tr><th>#</th><th>Команда</th><th>Перемоги</th><th>Статус</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+  <section class="map-pool" id="map-pool" aria-labelledby="map-pool-title">
+    <h2 id="map-pool-title">MAP POOL</h2>
+    <p class="map-pool-lead">Карти, які будуть використовуватися під час ПНЛ CS2 CUP. Натисни на зображення, щоб відкрити його у повному розмірі.</p>
+    <div class="map-grid">
+      <a class="map-card" href="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_1_png.png" target="_blank" rel="noopener noreferrer">
+        <img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_1_png.png" alt="Dust II — ігрова локація Counter-Strike 2" loading="lazy" decoding="async"><span>DUST II</span>
+      </a>
+      <a class="map-card" href="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_1_png.png" target="_blank" rel="noopener noreferrer">
+        <img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_1_png.png" alt="Mirage — ігрова локація Counter-Strike 2" loading="lazy" decoding="async"><span>MIRAGE</span>
+      </a>
+      <a class="map-card" href="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_1_png.png" target="_blank" rel="noopener noreferrer">
+        <img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_1_png.png" alt="Nuke — ігрова локація Counter-Strike 2" loading="lazy" decoding="async"><span>NUKE</span>
+      </a>
+      <a class="map-card" href="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_lake_png.png" target="_blank" rel="noopener noreferrer">
+        <img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_lake_png.png" alt="Lake — ігрова локація Counter-Strike 2" loading="lazy" decoding="async"><span>LAKE</span>
+      </a>
+      <a class="map-card" href="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_1_png.png" target="_blank" rel="noopener noreferrer">
+        <img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_1_png.png" alt="Overpass — ігрова локація Counter-Strike 2" loading="lazy" decoding="async"><span>OVERPASS</span>
+      </a>
+      <a class="map-card" href="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_1_png.png" target="_blank" rel="noopener noreferrer">
+        <img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_1_png.png" alt="Inferno — ігрова локація Counter-Strike 2" loading="lazy" decoding="async"><span>INFERNO</span>
+      </a>
+      <a class="map-card" href="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_1_png.png" target="_blank" rel="noopener noreferrer">
+        <img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_1_png.png" alt="Anubis — ігрова локація Counter-Strike 2" loading="lazy" decoding="async"><span>ANUBIS</span>
+      </a>
+    </div>
+    <p class="map-credit">Зображення ігрових сцен: <a href="https://github.com/MurkyYT/cs2-map-icons" target="_blank" rel="noopener noreferrer">CS2 Map Icons</a>.</p>
+  </section>
 </main>
 <footer class="footer"><div class="wrap footin"><span>ПНЛ CS2 CUP · 20</span><span>Результати оновлюються наживо</span></div></footer>
 <script>
