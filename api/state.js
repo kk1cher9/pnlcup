@@ -29,6 +29,7 @@ function valid20(s) {
   if (!s || typeof s !== 'object' || !Array.isArray(s.names) || s.names.length !== 20) return false;
   if (!s.sc || typeof s.sc !== 'object') return false;
   if (!s.names.every(n => typeof n === 'string' && n.length <= 40)) return false;
+  if (s.seed !== undefined && (!Array.isArray(s.seed) || s.seed.length !== 20 || s.seed.some(n => !Number.isInteger(n) || n < 0 || n >= 20) || new Set(s.seed).size !== 20)) return false;
   return JSON.stringify(s).length < 20000;
 }
 
