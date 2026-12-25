@@ -208,7 +208,7 @@ body.ro .org-only,body.ro .teamhint{display:none}
 /* телефон */
 nav button{flex:none}nav.scroll{scrollbar-width:none}nav.scroll::-webkit-scrollbar{display:none}
 @media (max-width:1100px){.tools .mode{display:none}.topin nav button{padding:0 11px}}
-@media (max-width:960px){.topin{flex-wrap:wrap;gap:8px;padding-block:10px 8px}.topin nav{order:3;flex-basis:100%;justify-content:flex-start}.tools{margin-inline-start:auto}section.v{scroll-margin-top:120px}}
+@media (max-width:1100px){.topin{flex-wrap:wrap;gap:8px;padding-block:10px 8px}.topin nav{order:3;flex-basis:100%;justify-content:flex-start}.tools{margin-inline-start:auto}section.v{scroll-margin-top:120px}}
 @media (max-width:760px){
   .topin{flex-wrap:wrap;gap:8px;padding-block:10px 8px;min-height:0}
   .topin nav{order:3;flex-basis:100%;justify-content:flex-start}
@@ -638,6 +638,7 @@ $('#go').addEventListener('click',()=>{if(exiting)return;exiting=true;
 });
 $('#back').addEventListener('click',()=>{intro.hidden=false;intro.classList.remove('out');exiting=false;app.classList.remove('on');initScene.reset&&initScene.reset();requestAnimationFrame(()=>{initScene.fit&&initScene.fit();if(!running){running=true;requestAnimationFrame(loop)}})});
 
+try{history.scrollRestoration="manual"}catch(e){}
 function start(d){if(valid(d))S=unpack(d);setMode();renderAll();connect();jObs();
   const go=()=>{try{initScene()}catch(e){$('#akfb').style.display='block'}};
   // посилання з #розділом відкриває сайт одразу, без заставки
