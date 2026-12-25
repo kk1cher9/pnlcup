@@ -134,6 +134,11 @@ body.ro .tr{grid-template-columns:20px minmax(0,1fr) 34px}.tr span{font-size:15p
 .champ b{display:block;font:700 22px/1.2 Unbounded,sans-serif;margin-top:8px;overflow-wrap:anywhere}
 .cup{width:54px;height:54px;margin:0 auto 6px;display:block}
 .jump{display:none}
+.cast{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(420px 260px at 100% 0%,rgba(227,18,47,.25),transparent 70%),var(--sf)}
+.player{aspect-ratio:16/9;background:#000}.player iframe{display:block;width:100%;height:100%;border:0}
+.cinfo{padding:clamp(20px,2.4vw,36px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px}
+.cinfo h3{margin:0;font-size:clamp(24px,2.6vw,38px)}.cinfo p{margin:0;color:var(--mut)}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:14px}
 .maps a{display:block;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:var(--sf);color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s}
 .maps a:hover{transform:translateY(-3px);border-color:var(--rd)}
@@ -201,6 +206,9 @@ body.ro .org-only,body.ro .teamhint{display:none}
 .rem{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:14px}
 .err{color:#ff5068;min-height:20px;font-size:14px;margin:8px 0;font-weight:700}
 /* телефон */
+nav button{flex:none}nav.scroll{scrollbar-width:none}nav.scroll::-webkit-scrollbar{display:none}
+@media (max-width:1100px){.tools .mode{display:none}.topin nav button{padding:0 11px}}
+@media (max-width:960px){.topin{flex-wrap:wrap;gap:8px;padding-block:10px 8px}.topin nav{order:3;flex-basis:100%;justify-content:flex-start}.tools{margin-inline-start:auto}section.v{scroll-margin-top:120px}}
 @media (max-width:760px){
   .topin{flex-wrap:wrap;gap:8px;padding-block:10px 8px;min-height:0}
   .topin nav{order:3;flex-basis:100%;justify-content:flex-start}
@@ -227,6 +235,7 @@ body.ro .org-only,body.ro .teamhint{display:none}
   .jump{display:flex;gap:6px;position:sticky;top:104px;z-index:20;margin:0 -14px 4px;padding:8px 14px;background:rgba(9,9,12,.92)}
   .jump button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--sf);color:var(--mut);font-weight:800;font-size:13px;padding:0 2px;cursor:pointer}
   .jump button.on{color:#fff;border-color:var(--rd);background:var(--rdbg)}
+  .cast{grid-template-columns:minmax(0,1fr)}.cinfo a{width:100%}
   .maps{grid-template-columns:1fr 1fr;gap:8px}.maps span{padding:10px;font-size:12px}
   nav button{padding:0 12px;font-size:14px}
   .pm{padding:10px}
@@ -246,6 +255,7 @@ body.ro .org-only,body.ro .teamhint{display:none}
   <a class="logo" id="logo" href="#top">ПНЛ <span>CS2</span> CUP</a>
   <nav class="scroll">
     <button data-tab="bracket">Сітка</button>
+    <button data-tab="cast">Каст</button>
     <button data-tab="table">Таблиця</button>
     <button data-tab="teams">Команди</button>
     <button data-tab="maps">Карти</button>
@@ -266,6 +276,19 @@ body.ro .org-only,body.ro .teamhint{display:none}
     <div class="jump" id="jump"><button data-r="p">Відбір</button><button data-r="e">1/8</button><button data-r="q">1/4</button><button data-r="s">1/2</button><button data-r="f">Фінал</button></div>
     <div class="scroll"><div class="bwrap" id="bwrap"><svg id="lines" aria-hidden="true"></svg><div class="br" id="br"></div></div></div>
     <p class="legend">Посіви 13–20 грають відбір, 4 переможці приєднуються до 12 команд у 1/8 фіналу. Програв — вибув, півфіналісти, що програли, грають за 3 місце.<span class="org-only"> Впиши рахунок — переможець сам пройде далі. Команди можна перетягувати й міняти місцями, поки їхній перший матч не зіграно.</span></p>
+  </section>
+
+  <section class="v" id="v-cast">
+    <h2>Каст турніру</h2>
+    <div class="cast">
+      <div class="player" id="player"></div>
+      <div class="cinfo">
+        <span class="tag dk">TWITCH</span>
+        <h3>k1cher9</h3>
+        <p>Матчі ПНЛ CS2 CUP з коментарями дивись на Twitch. Якщо ефіру зараз немає, підпишись на канал, щоб не пропустити наступний.</p>
+        <a class="btn rd" href="https://www.twitch.tv/k1cher9" target="_blank" rel="noopener noreferrer">Дивитися на Twitch</a>
+      </div>
+    </div>
   </section>
 
   <section class="v" id="v-table">
@@ -487,10 +510,15 @@ $('#draw').addEventListener('click',e=>EDIT&&confirmAct(e.currentTarget,'Жер�
 $('#reset').addEventListener('click',e=>{if(!EDIT||!hasScores())return;if(pend===e.currentTarget){S.sc={};save();renderAll();pend=null;$('#note').textContent='Рахунок скинуто.'}else{pend=e.currentTarget;$('#note').textContent='Натисни ще раз, щоб стерти весь рахунок.'}});
 $('#cupName').addEventListener('input',e=>{if(!EDIT)return;S.title=e.target.value;save();rTitle()});
 
+/* ---------- каст: плеєр Twitch вантажиться, лише коли до нього догортали ---------- */
+new IntersectionObserver((es,ob)=>{if(!es.some(e=>e.isIntersecting))return;ob.disconnect();
+  const f=document.createElement('iframe');f.title='Трансляція k1cher9 на Twitch';f.allowFullscreen=true;f.allow='autoplay; fullscreen';
+  f.src='https://player.twitch.tv/?channel=k1cher9&autoplay=false&muted=true&parent='+encodeURIComponent(location.hostname);$('#player').append(f)},{rootMargin:'300px'}).observe($('#player'));
+
 /* ---------- вкладки ---------- */
-const TABS=['bracket','table','teams','maps','format'];
+const TABS=['bracket','cast','table','teams','maps','format'];
 function show(t,smooth){const el=document.getElementById('v-'+t);if(!el)return;el.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'})}
-function mark(t){document.querySelectorAll('nav [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t))}
+function mark(t){const n=document.querySelector('nav');n.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('on',on);if(on)n.scrollTo({left:b.offsetLeft-n.offsetLeft-(n.clientWidth-b.offsetWidth)/2,behavior:'smooth'})})}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;show(b.dataset.tab,true);try{history.replaceState(null,'','#'+b.dataset.tab)}catch(_){}});
 addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(TABS.includes(t))show(t,true)});
 const secObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)mark(e.target.id.slice(2))},{rootMargin:'-40% 0px -55% 0px'});
