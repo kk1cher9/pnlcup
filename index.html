@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ПНЛ CS2 Cup — сітка плей-оф</title>
-<meta name="claude:search" content="Заставка турніру ПНЛ CS2 CUP перед відкриттям сітки на 20 команд, українською. Біла заставка зі срібною 3D-моделлю автомата, навколо якого повільно літають замкнені сталеві ланцюги; їх можна потягнути, і по них біжать хвилі. Далі неонова сітка плей-оф з відбором, чвертьфіналами, півфіналами, фіналом і матчем за третє місце, таблиця положення команд і редактор команд.">
+<meta name="claude:search" content="Сайт турніру з CS2 на 20 команд, українською. Біла заставка зі срібною 3D-моделлю автомата і сталевими ланцюгами, далі чорно-червона сітка на вибування з відбором, 1/8, чвертьфіналами, півфіналами, фіналом і матчем за третє місце, таблиця положення, команди, карти турніру та вхід організатора.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
@@ -57,7 +57,7 @@ button,input{font:inherit;color:inherit}
   <img id="akfb" src="ak.webp" alt="Срібний автомат">
   <div class="istack">
     <div class="ititle"><span class="tag">ТУРНІР <b>●</b> LIVE</span><h1 id="ititle">ПНЛ CS2 CUP</h1><p>Плей-оф · 20 команд</p></div>
-    <button id="go">Перейти до сітки</button>
+    <button id="go">Перейти до сіток</button>
   </div>
   <div class="hint">Потягни будь-який ланцюг — по ньому побіжать хвилі</div>
 </div>
@@ -65,7 +65,7 @@ button,input{font:inherit;color:inherit}
 <style>
 #app{opacity:0;transition:opacity .6s;min-height:100%;background:var(--bg)}
 #app.on{opacity:1}
-.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.wrap{max-width:1480px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
 /* шапка */
 .top{position:sticky;top:0;z-index:40;background:rgba(9,9,12,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .topin{display:flex;align-items:center;gap:14px;min-height:68px}
@@ -101,11 +101,11 @@ h2{font-size:clamp(22px,3vw,34px);margin:0 0 18px;color:var(--ink)}
 h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--rd);margin:0 12px 4px 0;vertical-align:middle}
 .legend{color:var(--mut);font-size:14px}
 /* сітка */
-.bwrap{position:relative;min-width:1100px;padding:6px 4px 10px}
+.bwrap{position:relative;min-width:1120px;padding:6px 14px 24px}
 #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #lines path{fill:none;stroke:#34343e;stroke-width:2}
 #lines path.hot{stroke:var(--rd)}
-.br{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto repeat(4,minmax(120px,auto));column-gap:32px;row-gap:12px}
+.br{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto repeat(8,auto);column-gap:34px;row-gap:12px}
 .br h3{margin:0;font:800 12px/1.2 Manrope,sans-serif;color:var(--mut);text-align:center;align-self:end;text-transform:uppercase;letter-spacing:.06em}
 .pm{border:1px solid var(--line);border-radius:14px;padding:8px;background:var(--sf);display:grid;gap:6px;align-self:center;position:relative;z-index:1;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .pm small{color:var(--mut);font-size:12px;font-weight:700;padding:0 4px;display:flex;justify-content:space-between;align-items:center}
@@ -120,6 +120,7 @@ h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:
 .tr input:disabled{opacity:.35}
 body.ro .tr input:disabled{opacity:1;background:transparent;border-color:transparent}
 body.ro .tr.tbd input:disabled{opacity:0}
+body.ro .tr{grid-template-columns:20px minmax(0,1fr) 34px}.tr span{font-size:15px;letter-spacing:-.01em}
 .tr.win{background:var(--rdbg);border-left-color:var(--rd)}.tr.win span,.tr.win input{color:#ff5068}
 .tr.lose{opacity:.45}
 .tr.dg{cursor:grab;touch-action:none;user-select:none}.tr.dg:hover{box-shadow:0 0 0 1px var(--rd)}
@@ -132,7 +133,26 @@ body.ro .tr.tbd input:disabled{opacity:0}
 .champ small{color:rgba(255,255,255,.85);font-weight:800}
 .champ b{display:block;font:700 22px/1.2 Unbounded,sans-serif;margin-top:8px;overflow-wrap:anywhere}
 .cup{width:54px;height:54px;margin:0 auto 6px;display:block}
-.third{max-width:300px;margin:22px 0 0 auto}
+.jump{display:none}
+.maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:14px}
+.maps a{display:block;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:var(--sf);color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s}
+.maps a:hover{transform:translateY(-3px);border-color:var(--rd)}
+.maps img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--sf2);transition:transform .4s}.maps a:hover img{transform:scale(1.05)}
+.maps span{display:block;padding:12px 14px;font:700 14px Unbounded,sans-serif}
+.legend a{color:#ff5068}
+/* анімації */
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes live{50%{box-shadow:0 0 0 5px rgba(227,18,47,.08),0 0 22px rgba(227,18,47,.35)}}
+@keyframes dot{50%{opacity:.25}}
+@keyframes cup{50%{transform:translateY(-5px) rotate(-4deg)}}
+.tag.dk b{animation:dot 1.4s infinite}
+.pm.live{animation:live 2.6s ease-in-out infinite}
+.champ .cup{animation:cup 3.2s ease-in-out infinite}
+#app.on .hero .wrap>*{animation:up .6s both}#app.on .hero h1{animation-delay:.08s}#app.on .hero .lead{animation-delay:.16s}#app.on .hero .kpi{animation-delay:.24s}
+.br.enter>*{animation:up .55s both;animation-delay:calc(var(--n,0)*.11s)}
+#lines.enter path{stroke-dasharray:1;animation:draw .9s .5s both}
+section.v.rv{opacity:0;transform:translateY(22px)}section.v{transition:opacity .6s,transform .6s}
 /* таблиця */
 table.st{width:100%;border-collapse:separate;border-spacing:0 6px}
 .st th{color:var(--mut);font-size:12px;font-weight:800;text-align:center;padding:4px 8px;text-transform:uppercase;letter-spacing:.05em}
@@ -198,13 +218,19 @@ body.ro .org-only,body.ro .teamhint{display:none}
   .br>*{align-self:stretch!important;width:auto}
   .br h3{text-align:left;font-size:13px;color:var(--ink);margin-top:12px;padding-left:10px;border-left:3px solid var(--rd)}
   .br h3:nth-of-type(1){order:0}.br .r-p{order:1}
-  .br h3:nth-of-type(2){order:2}.br .r-q{order:3}
-  .br h3:nth-of-type(3){order:4}.br .r-s{order:5}
-  .br h3:nth-of-type(4){order:6}.br .r-f{order:7}
-  .br h3:nth-of-type(5){order:8}.br .champ{order:9}
+  .br h3:nth-of-type(2){order:2}.br .r-e{order:3}
+  .br h3:nth-of-type(3){order:4}.br .r-q{order:5}
+  .br h3:nth-of-type(4){order:6}.br .r-s{order:7}
+  .br h3:nth-of-type(5){order:8}.br .r-f{order:9}.br .champ{order:10}.br .r-t{order:11}
+  .br h3{scroll-margin-top:165px}
+  #v-bracket .scroll{overflow:visible}
+  .jump{display:flex;gap:6px;position:sticky;top:104px;z-index:20;margin:0 -14px 4px;padding:8px 14px;background:rgba(9,9,12,.92)}
+  .jump button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--sf);color:var(--mut);font-weight:800;font-size:13px;padding:0 2px;cursor:pointer}
+  .jump button.on{color:#fff;border-color:var(--rd);background:var(--rdbg)}
+  .maps{grid-template-columns:1fr 1fr;gap:8px}.maps span{padding:10px;font-size:12px}
+  nav button{padding:0 12px;font-size:14px}
   .pm{padding:10px}
   .tr{min-height:48px}
-  .third{max-width:none;margin-top:16px}
   /* таблиця — компактно */
   table.st{font-size:14px}
   .st th:nth-child(3),.st td.stt,.st th:nth-child(4),.st td:nth-child(4),.st th:nth-child(7),.st td:nth-child(7){display:none}
@@ -222,23 +248,24 @@ body.ro .org-only,body.ro .teamhint{display:none}
     <button data-tab="bracket">Сітка</button>
     <button data-tab="table">Таблиця</button>
     <button data-tab="teams">Команди</button>
+    <button data-tab="maps">Карти</button>
     <button data-tab="format">Формат</button>
-    <button onclick="location.href='/20.html'">Сітка на 20</button>
   </nav>
   <div class="tools"><span id="mode" class="mode">Лише перегляд</span><button id="org" class="btn">Організатор</button><button id="back" class="btn rd">Заставка</button></div>
 </div></header>
 <section class="hero" id="top"><div class="wrap">
   <span class="tag dk">ТУРНІР <b>●</b> LIVE</span>
   <h1 id="htitle">ПНЛ CS2 CUP</h1>
-  <p class="lead">Турнір з Counter-Strike 2 · 10 команд · сітка на вибування</p>
+  <p class="lead">Турнір з Counter-Strike 2 · 20 команд · сітка на вибування</p>
   <div class="kpi" id="kpi"></div>
 </div></section>
 <div class="wrap">
 
   <section class="v" id="v-bracket">
     <h2>Сітка плей-оф</h2>
-    <div class="scroll"><div class="bwrap" id="bwrap"><svg id="lines"></svg><div class="br" id="br"></div><div class="third" id="third"></div></div></div>
-    <p class="legend">10 команд: посіви 7–10 і 8–9 грають відбірковий матч, переможці виходять в 1/4 до посіяних 1 і 2. Посіви 3–6 одразу в чвертьфіналі. Впиши рахунок — переможець сам пройде далі. Команди можна перетягувати мишкою чи пальцем і міняти місцями, поки їхній перший матч не зіграно.</p>
+    <div class="jump" id="jump"><button data-r="p">Відбір</button><button data-r="e">1/8</button><button data-r="q">1/4</button><button data-r="s">1/2</button><button data-r="f">Фінал</button></div>
+    <div class="scroll"><div class="bwrap" id="bwrap"><svg id="lines" aria-hidden="true"></svg><div class="br" id="br"></div></div></div>
+    <p class="legend">Посіви 13–20 грають відбір, 4 переможці приєднуються до 12 команд у 1/8 фіналу. Програв — вибув, півфіналісти, що програли, грають за 3 місце.<span class="org-only"> Впиши рахунок — переможець сам пройде далі. Команди можна перетягувати й міняти місцями, поки їхній перший матч не зіграно.</span></p>
   </section>
 
   <section class="v" id="v-table">
@@ -257,13 +284,26 @@ body.ro .org-only,body.ro .teamhint{display:none}
     <div class="teams" id="teamsBox"></div>
     <div class="row org-only"><button class="btn" id="draw">Жеребкування</button><button class="btn rd" id="reset">Скинути рахунок</button><span class="legend" id="note"></span></div>
   </section>
+  <section class="v" id="v-maps">
+    <h2>Карти турніру</h2>
+    <div class="maps">
+      <a href="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_1_png.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_1_png.png" alt="Dust II — ігрова локація Counter-Strike 2" loading="lazy" decoding="async"><span>DUST II</span></a>
+      <a href="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_1_png.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_1_png.png" alt="Mirage — ігрова локація Counter-Strike 2" loading="lazy" decoding="async"><span>MIRAGE</span></a>
+      <a href="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_1_png.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_1_png.png" alt="Nuke — ігрова локація Counter-Strike 2" loading="lazy" decoding="async"><span>NUKE</span></a>
+      <a href="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_lake_png.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_lake_png.png" alt="Lake — ігрова локація Counter-Strike 2" loading="lazy" decoding="async"><span>LAKE</span></a>
+      <a href="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_1_png.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_1_png.png" alt="Overpass — ігрова локація Counter-Strike 2" loading="lazy" decoding="async"><span>OVERPASS</span></a>
+      <a href="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_1_png.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_1_png.png" alt="Inferno — ігрова локація Counter-Strike 2" loading="lazy" decoding="async"><span>INFERNO</span></a>
+      <a href="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_1_png.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_1_png.png" alt="Anubis — ігрова локація Counter-Strike 2" loading="lazy" decoding="async"><span>ANUBIS</span></a>
+    </div>
+    <p class="legend">Зображення карт: <a href="https://github.com/MurkyYT/cs2-map-icons" target="_blank" rel="noopener noreferrer">CS2 Map Icons</a></p>
+  </section>
   <section class="v" id="v-format">
     <h2>Формат турніру</h2>
     <div class="steps">
-      <div><b>10</b><span>команд у сітці на вибування — програв і вибув</span></div>
-      <div><b>Відбір</b><span>посіви 7–10 і 8–9 грають за вихід у чвертьфінал</span></div>
-      <div><b>1/4</b><span>посіви 1 і 2 чекають переможців відбору, 3–6 і 4–5 грають між собою</span></div>
-      <div><b>1/2</b><span>четверо найкращих, переможці йдуть у гранд-фінал</span></div>
+      <div><b>20</b><span>команд у сітці на вибування — програв і вибув</span></div>
+      <div><b>Відбір</b><span>посіви 13–20 грають за 4 місця в 1/8 фіналу</span></div>
+      <div><b>1/8</b><span>12 сіяних команд і 4 переможці відбору</span></div>
+      <div><b>1/4 і 1/2</b><span>вісім, потім четверо найкращих</span></div>
       <div><b>Фінал</b><span>гранд-фінал за кубок і матч за 3 місце</span></div>
     </div>
   </section>
@@ -285,30 +325,33 @@ body.ro .org-only,body.ro .teamhint{display:none}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const NEON=Array(10).fill('#e3122f');
-const KEY='pnl-cs2-cup-v2';
-// знімок поточного стану: його бачать на хостингу без бази (наприклад, Vercel)
-const SNAP={"sc": {"f": [5, 13], "s0": [1, 5]}, "teams": [{"id": 2, "name": "big bosses"}, {"id": 1, "name": "Евеліни"}, {"id": 0, "name": "sWINki"}, {"id": 7, "name": "Грязнульки"}, {"id": 9, "name": "Команда 10"}, {"id": 5, "name": "404 Aim Not Found"}, {"id": 6, "name": "Трамбабасики"}, {"id": 3, "name": "Бисмилях"}, {"id": 8, "name": "Роб ранери"}, {"id": 4, "name": "Who is osu"}], "title": "ПНЛ CS2 CUP"};
-const def=()=>JSON.parse(JSON.stringify(SNAP));
-let S=def();
+const KEY='pnl-cs2-cup20-v1',URL_API='/api/state?cup=20';
+// запасний знімок: видно лише тоді, коли сервер не відповідає
+const SNAP={"names":["sWINki","Telepuziki","big bosses","who is osu","Грязнульки","Лізуни","Трамбабасики","Бисмилях","Гамончики","BSS","Petuchk1","Буравчики","PEN1X Esports","404 Aim Not Found","Братва","Евеліни","Джульбарсіки","Egoistic team","Sv1ni","FellatoMentulam"],"sc":{"p3":[9,8],"p0":[2,9],"p2":[9,2],"e7":[0,9],"e5":[9,3],"p1":[1,0],"e4":[0,9]},"seed":[0,15,13,4,2,18,12,17,11,9,10,8,3,6,14,1,16,19,5,7]};
+// на сервері: names[id], seed[позиція]=id, sc. На сторінці: teams[позиція]={id,name}
+function valid(r){return !!r&&Array.isArray(r.names)&&r.names.length===20&&!!r.sc&&typeof r.sc==='object'}
+function unpack(r){const seed=Array.isArray(r.seed)&&new Set(r.seed).size===20?r.seed:r.names.map((_,i)=>i);
+  return{title:r.title||'ПНЛ CS2 CUP',teams:seed.map(id=>({id,name:String(r.names[id]??'')})),sc:JSON.parse(JSON.stringify(r.sc))}}
+function pack(s){const names=[];s.teams.forEach(t=>names[t.id]=t.name);return{names,sc:s.sc,seed:s.teams.map(t=>t.id),title:s.title}}
+const str=()=>JSON.stringify(pack(S));
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(valid(r))return unpack(r)}catch(e){}return unpack(SNAP)}
+let S=load();
 const hot=window.claude?.hot;
-function valid(r){return r&&Array.isArray(r.teams)&&r.teams.length===10&&r.sc}
-function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(valid(r))return r}catch(e){}return def()}
 // Режим організатора: у Claude — власник сторінки; на Vercel — пароль, а дані у сховищі через /api/state
 const IN_CLAUDE=typeof window.claude?.use==='function';
 let EDIT=false,DB=null,lastSent='',saveT=0,PASS=null,API=false;
 const PKEY='pnl-cup-org';
-function save(){if(!EDIT)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-  clearTimeout(saveT);saveT=setTimeout(async()=>{saveT=0;const j=JSON.stringify(S);if(j===lastSent)return;lastSent=j;
+function save(){if(!EDIT)return;
+  clearTimeout(saveT);saveT=setTimeout(async()=>{saveT=0;const j=str();if(j===lastSent)return;lastSent=j;
     try{if(DB)await DB.doc('cup/state').set(JSON.parse(j));
-      else if(API){const r=await fetch('/api/state',{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':PASS},body:JSON.stringify({state:JSON.parse(j)})});
+      else if(API){const r=await fetch(URL_API,{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':PASS},body:JSON.stringify({state:JSON.parse(j)})});
         if(r.status===401){logout();toast('Пароль змінився — увійди ще раз');return}if(!r.ok)throw 0}}
     catch(e){lastSent='';toast('Не вдалося зберегти — перевір інтернет')}},350)}
 function setMode(){document.body.classList.toggle('ro',!EDIT);const m=$('#mode');if(m){m.textContent=EDIT?'Режим організатора':'Лише перегляд';m.className='mode '+(EDIT?'on':'')}
   const o=$('#org');if(o){o.hidden=IN_CLAUDE;o.textContent=EDIT?'Вийти':'Організатор';o.classList.toggle('on',EDIT)}}
-async function apiLoad(){try{const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)return r.status;const j=await r.json();API=true;
-  if(j&&valid(j.state)){const t=JSON.stringify(j.state);if(t!==lastSent&&!saveT&&!(EDIT&&document.activeElement?.tagName==='INPUT')){lastSent=t;S=j.state;renderAll()}}return 200}catch(e){return 0}}
-async function check(p){try{const r=await fetch('/api/state',{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':p},body:'{"check":true}'});return r.status}catch(e){return 0}}
+async function apiLoad(){try{const r=await fetch(URL_API,{cache:'no-store'});if(!r.ok)return r.status;const j=await r.json();API=true;
+  if(j&&valid(j.state)&&!saveT&&!(EDIT&&document.activeElement?.tagName==='INPUT')){const n=unpack(j.state),t=JSON.stringify(pack(n));if(t!==lastSent){lastSent=t;S=n;try{localStorage.setItem(KEY,t)}catch(e){}renderAll()}}return 200}catch(e){return 0}}
+async function check(p){try{const r=await fetch(URL_API,{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':p},body:'{"check":true}'});return r.status}catch(e){return 0}}
 function logout(){EDIT=false;PASS=null;try{localStorage.removeItem(PKEY);sessionStorage.removeItem(PKEY)}catch(e){}setMode();renderAll()}
 $('#org').addEventListener('click',()=>{if(EDIT){logout();toast('Ти вийшов із режиму організатора');return}$('#lerr').textContent='';$('#login').hidden=false;setTimeout(()=>$('#pw').focus(),50)});
 $('#lcancel').addEventListener('click',()=>{$('#login').hidden=true;$('#pw').value=''});
@@ -316,13 +359,14 @@ $('#login').addEventListener('click',e=>{if(e.target.id==='login'){$('#login').h
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#login').hidden){$('#login').hidden=true;$('#pw').value=''}});
 $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const p=$('#pw').value;if(!p)return;$('#lerr').textContent='Перевіряю…';
   const st=await check(p);
-  if(st===200){PASS=p;EDIT=true;API=true;try{(($('#remember').checked)?localStorage:sessionStorage).setItem(PKEY,p)}catch(_){}$('#login').hidden=true;$('#pw').value='';setMode();renderAll();await apiLoad();toast('Режим організатора увімкнено')}
+  if(st===200&&await apiLoad()===200){PASS=p;EDIT=true;try{(($('#remember').checked)?localStorage:sessionStorage).setItem(PKEY,p)}catch(_){}$('#login').hidden=true;$('#pw').value='';document.activeElement?.blur();setMode();renderAll();toast('Режим організатора увімкнено')}
   else $('#lerr').textContent=st===401?'Невірний пароль':st===503?'Сховище на сервері ще не підключене':'Сервер недоступний — сайт відкрито не з Vercel?'});
 async function connect(){
   if(!IN_CLAUDE){
-    await apiLoad();setInterval(()=>{if(!document.hidden&&!EDIT)apiLoad()},5000);
+    const got=await apiLoad();setInterval(()=>{if(!document.hidden&&!EDIT)apiLoad()},5000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)apiLoad()});
     let p=null;try{p=localStorage.getItem(PKEY)||sessionStorage.getItem(PKEY)}catch(e){}
-    if(p&&await check(p)===200){PASS=p;EDIT=true;setMode();renderAll()}
+    if(p&&got===200&&await check(p)===200){PASS=p;EDIT=true;setMode();renderAll()}
     return}
   try{const u=await claude.use('user');EDIT=!!(u&&await u.isOwner())}catch(e){EDIT=false}
   setMode();renderAll();
@@ -330,26 +374,21 @@ async function connect(){
   if(!DB)return;
   DB.doc('cup/state').onSnapshot(snap=>{
     if(!snap.exists){if(EDIT&&!snap.metadata?.fromCache){lastSent='';save()}return}
-    const d=JSON.parse(JSON.stringify(snap.data()));if(!valid(d))return;const j=JSON.stringify(d);
-    if(EDIT&&(j===lastSent||saveT&&JSON.stringify(S)!==j&&document.activeElement?.tagName==='INPUT'))return;
-    lastSent=j;S=d;renderAll()},()=>{})}
-hot?.snapshot?.(()=>S);
+    const d=JSON.parse(JSON.stringify(snap.data()));if(!valid(d))return;const n=unpack(d),j=JSON.stringify(pack(n));
+    if(EDIT&&(j===lastSent||saveT&&str()!==j&&document.activeElement?.tagName==='INPUT'))return;
+    lastSent=j;S=n;renderAll()},()=>{})}
+hot?.snapshot?.(()=>pack(S));
 
-/* ---------- формат: 10 команд, сразу плей-офф ---------- */
-const M={
-  p1:{a:{s:7},b:{s:8},t:'Відбір · 8–9',col:1,row:1},
-  p0:{a:{s:6},b:{s:9},t:'Відбір · 7–10',col:1,row:3},
-  q0:{a:{s:0},b:{w:'p1'},t:'1/4 · 1',col:2,row:1},
-  q1:{a:{s:3},b:{s:4},t:'1/4 · 2',col:2,row:2},
-  q2:{a:{s:1},b:{w:'p0'},t:'1/4 · 3',col:2,row:3},
-  q3:{a:{s:2},b:{s:5},t:'1/4 · 4',col:2,row:4},
-  s0:{a:{w:'q0'},b:{w:'q1'},t:'Півфінал 1',col:3,row:'1/3'},
-  s1:{a:{w:'q2'},b:{w:'q3'},t:'Півфінал 2',col:3,row:'3/5'},
-  f:{a:{w:'s0'},b:{w:'s1'},t:'Гранд-фінал',col:4,row:'1/5'},
-  t3:{a:{l:'s0'},b:{l:'s1'},t:'Матч за 3 місце'}
-};
-const ORDER=['p1','p0','q0','q1','q2','q3','s0','s1','f','t3'];
-const STAGE={p0:1,p1:1,q0:2,q1:2,q2:2,q3:2,s0:3,s1:3,f:4,t3:4};
+/* ---------- формат: 20 команд ---------- */
+const M={};
+[[12,19],[13,18],[14,17],[15,16]].forEach(([a,b],i)=>M['p'+i]={a:{s:a},b:{s:b},t:`Відбір · ${a+1}–${b+1}`,col:1,row:[3,7,5,1][i]});
+[[0,'p3'],[7,8],[3,'p0'],[4,11],[1,'p2'],[6,9],[2,'p1'],[5,10]].forEach(([a,b],i)=>M['e'+i]={a:{s:a},b:typeof b==='string'?{w:b}:{s:b},t:`1/8 · ${i+1}`,col:2,row:i+1});
+for(let i=0;i<4;i++)M['q'+i]={a:{w:'e'+2*i},b:{w:'e'+(2*i+1)},t:`1/4 · ${i+1}`,col:3,row:`${2*i+1}/${2*i+3}`};
+for(let i=0;i<2;i++)M['s'+i]={a:{w:'q'+2*i},b:{w:'q'+(2*i+1)},t:`Півфінал ${i+1}`,col:4,row:`${4*i+1}/${4*i+5}`};
+M.f={a:{w:'s0'},b:{w:'s1'},t:'Гранд-фінал',col:5,row:'4/6'};
+M.t={a:{l:'s0'},b:{l:'s1'},t:'Матч за 3 місце',col:5,row:'6/8'};
+const ORDER=Object.keys(M).filter(k=>k!=='f').concat('f');
+const STAGE=id=>({p:1,e:2,q:3,s:4,f:5,t:5})[id[0]];
 const ok=s=>s&&Number.isFinite(s[0])&&Number.isFinite(s[1]);
 function side(x){if(x.s!=null)return x.s;if(x.w)return win(x.w);if(x.l)return lose(x.l);return null}
 function teamsOf(id){return[side(M[id].a),side(M[id].b)]}
@@ -357,46 +396,54 @@ function win(id){const[a,b]=teamsOf(id),s=S.sc[id];if(a==null||b==null||!ok(s)||
 function lose(id){const w=win(id);if(w==null)return null;const[a,b]=teamsOf(id);return w===a?b:a}
 const tm=s=>S.teams[s];
 const nm=s=>tm(s).name||'Команда';
-const col=s=>NEON[tm(s).id%10];
 
 function rKpi(){
   const played=ORDER.filter(id=>win(id)!=null).length,ch=win('f');
   const next=ORDER.find(id=>{const[a,b]=teamsOf(id);return a!=null&&b!=null&&win(id)==null});
   let nx='—';if(next){const[a,b]=teamsOf(next);nx=esc(nm(a))+' vs '+esc(nm(b))}
-  $('#kpi').innerHTML=`<div><small>Чемпіон</small><b>${ch!=null?esc(nm(ch)):'ще не визначено'}</b></div><div><small>Зіграно матчів</small><b>${played} / 10</b></div><div><small>Наступний матч${next?' · '+M[next].t:''}</small><b>${nx}</b></div>`;
+  $('#kpi').innerHTML=`<div><small>Чемпіон</small><b>${ch!=null?esc(nm(ch)):'ще не визначено'}</b></div><div><small>Зіграно матчів</small><b>${played} / ${ORDER.length}</b></div><div><small>Наступний матч${next?' · '+M[next].t:''}</small><b>${nx}</b></div>`;
 }
 function card(id){
   const m=M[id],[a,b]=teamsOf(id),w=win(id),s=S.sc[id]||[null,null],ready=a!=null&&b!=null;
-  const row=(t,j)=>{if(t==null)return `<div class="tr tbd"><em></em><span>${j?'чекає переможця':'чекає переможця'}</span><input disabled aria-label="Рахунок"></div>`;
+  const row=(t,j)=>{if(t==null)return `<div class="tr tbd"><em></em><span>${id==='t'?'з півфіналу':'очікуємо'}</span><input disabled aria-label="Рахунок"></div>`;
     const dg=EDIT&&[m.a,m.b][j].s!=null&&!S.sc[id];
-    return `<div class="tr ${w==null?'':w===t?'win':'lose'}${dg?' dg':''}" ${dg?`data-seed="${t}" title="Перетягни, щоб поміняти команди місцями"`:''} style="--c:${col(t)}"><em>${dg?'<b class="gp">⠿</b>':''}${t+1}</em><span>${esc(nm(t))}</span><input id="sc-${id}-${j}" data-id="${id}" data-j="${j}" inputmode="numeric" maxlength="2" value="${s[j]??''}" ${ready&&EDIT?'':'disabled'} aria-label="Рахунок ${esc(nm(t))}"></div>`};
+    return `<div class="tr ${w==null?'':w===t?'win':'lose'}${dg?' dg':''}" ${dg?`data-seed="${t}" title="Перетягни, щоб поміняти команди місцями"`:''}><em>${dg?'<b class="gp">⠿</b>':''}${t+1}</em><span>${esc(nm(t))}</span><input id="sc-${id}-${j}" data-id="${id}" data-j="${j}" inputmode="numeric" maxlength="2" value="${s[j]??''}" ${ready&&EDIT?'':'disabled'} aria-label="Рахунок ${esc(nm(t))}"></div>`};
   const live=ready&&w==null;
-  return `<div class="pm r-${id[0]}${live?' live':''}" data-m="${id}" style="grid-column:${m.col||'auto'};grid-row:${m.row==null?'auto':typeof m.row==='number'?m.row+1:m.row.split('/').map(n=>+n+1).join('/')}"><small><span>${m.t}</span>${live?'<span class="live-tag">очікується</span>':''}</small>${row(a,0)}${row(b,1)}</div>`;
+  return `<div class="pm r-${id[0]}${live?' live':''}" data-m="${id}" style="--n:${m.col};grid-column:${m.col};grid-row:${typeof m.row==='number'?m.row+1:m.row.split('/').map(n=>+n+1).join('/')}"><small><span>${m.t}</span>${live?'<span class="live-tag">очікується</span>':''}</small>${row(a,0)}${row(b,1)}</div>`;
 }
 const CUP='<svg class="cup" viewBox="0 0 64 64"><defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".5" stop-color="#ffc21a"/><stop offset="1" stop-color="#b07800"/></linearGradient></defs><path fill="url(#gd)" d="M18 6h28v14c0 9-6 16-14 16S18 29 18 20zM18 10H8c0 10 5 15 11 16l-1-5c-3-1-5-4-5-7h5zM46 10h10c0 10-5 15-11 16l1-5c3-1 5-4 5-7h-5zM28 36h8v10h-8zM20 48h24l3 10H17z"/></svg>';
 function rBracket(){
   const ch=win('f');
-  $('#br').innerHTML=`<h3 style="grid-column:1">Відбірковий</h3><h3 style="grid-column:2">Чвертьфінал</h3><h3 style="grid-column:3">Півфінал</h3><h3 style="grid-column:4">Фінал</h3><h3 style="grid-column:5">Чемпіон</h3>`+['p1','p0','q0','q1','q2','q3','s0','s1','f'].map(card).join('')+`<div class="champ" data-m="champ" style="grid-column:5;grid-row:2/6">${CUP}<small>Переможець турніру</small><b>${ch!=null?esc(nm(ch)):'?'}</b></div>`;
-  $('#third').innerHTML=card('t3');
+  $('#br').innerHTML=['Відбір','1/8 фіналу','Чвертьфінал','Півфінал','Фінал'].map((h,i)=>`<h3 data-h="${'peqsf'[i]}" style="grid-column:${i+1};grid-row:1">${h}</h3>`).join('')+Object.keys(M).map(card).join('')+`<div class="champ" data-m="champ" style="--n:6;grid-column:5;grid-row:2/5">${CUP}<small>Переможець турніру</small><b>${ch!=null?esc(nm(ch)):'?'}</b></div>`;
   rKpi();requestAnimationFrame(lines);
 }
-const LINKS=[['p1','q0'],['p0','q2'],['q0','s0'],['q1','s0'],['q2','s1'],['q3','s1'],['s0','f'],['s1','f'],['f','champ']];
+const LINKS=Object.keys(M).flatMap(k=>['a','b'].filter(x=>M[k][x].w).map(x=>[M[k][x].w,k]));
 function lines(){
-  const box=$('#bwrap'),R=box.getBoundingClientRect(),svg=$('#lines');
+  const box=$('#bwrap'),R=box.getBoundingClientRect(),svg=$('#lines');if(!R.width||getComputedStyle(svg).display==='none')return;
   svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);
   svg.innerHTML=LINKS.map(([a,b])=>{const A=box.querySelector(`[data-m="${a}"]`),B=box.querySelector(`[data-m="${b}"]`);if(!A||!B)return'';const ra=A.getBoundingClientRect(),rb=B.getBoundingClientRect();
     const x1=ra.right-R.left,y1=ra.top+ra.height/2-R.top,x2=rb.left-R.left,y2=rb.top+rb.height/2-R.top,xm=(x1+x2)/2;
-    return `<path class="${win(a)!=null?'hot':''}" d="M${x1} ${y1}H${xm}V${y2}H${x2}"/>`}).join('');
+    return `<path pathLength="1" class="${win(a)!=null?'hot':''}" d="M${x1} ${y1}H${xm}V${y2}H${x2}"/>`}).join('');
+  const C=box.querySelector('[data-m="champ"]')?.getBoundingClientRect(),F=box.querySelector('[data-m="f"]')?.getBoundingClientRect();
+  if(C&&F)svg.insertAdjacentHTML('beforeend',`<path pathLength="1" class="${win('f')!=null?'hot':''}" d="M${F.left+F.width/2-R.left} ${F.top-R.top}V${C.bottom-R.top}"/>`);
 }
 const bro=new ResizeObserver(()=>lines());bro.observe($('#bwrap'));
 
 $('#bwrap').addEventListener('input',e=>{const el=e.target;if(!el.dataset.id||!EDIT)return;
   el.value=el.value.replace(/\D/g,'').slice(0,2);
-  const id=el.dataset.id,s=S.sc[id]||[null,null];s[+el.dataset.j]=el.value===''?null:+el.value;
+  base=base||entr();const id=el.dataset.id,s=S.sc[id]||[null,null];s[+el.dataset.j]=el.value===''?null:+el.value;
   if(s[0]==null&&s[1]==null)delete S.sc[id];else S.sc[id]=s;
   save();const fid=el.id,pos=el.selectionStart;rBracket();rTable();
   const n=document.getElementById(fid);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}
 });
+
+/* якщо виправлений рахунок змінив переможця, старі результати наступних матчів уже не його — прибираємо їх, коли поле полишено */
+let base=null;
+const entr=()=>Object.fromEntries(Object.keys(M).map(k=>[k,teamsOf(k).map(x=>x==null?null:tm(x).id).join()]));
+$('#bwrap').addEventListener('focusout',()=>setTimeout(()=>{if(!base||document.activeElement?.dataset?.id)return;const b=base;base=null;let n=0;
+  for(const k of Object.keys(M))if(S.sc[k]&&b[k].split(',').every(Boolean)&&entr()[k]!==b[k]){delete S.sc[k];n++}
+  if(n){save();rBracket();rTable();toast('Переможець змінився — рахунок наступних матчів скинуто')}},0));
+$('#jump').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;document.querySelector(`#br [data-h="${b.dataset.r}"]`).scrollIntoView({behavior:'smooth',block:'start'})});
 
 /* ---------- перетаскивание команд в сетке ---------- */
 let dd=null,toastT=0;
@@ -414,10 +461,10 @@ addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
 /* ---------- таблица положения ---------- */
 function rTable(){
   const t=S.teams.map((_,s)=>({s,p:0,w:0,l:0,rf:0,ra:0,stage:0,out:false}));
-  ORDER.forEach(id=>{const[a,b]=teamsOf(id);[a,b].forEach(x=>{if(x!=null)t[x].stage=Math.max(t[x].stage,STAGE[id])});
+  ORDER.forEach(id=>{const[a,b]=teamsOf(id);[a,b].forEach(x=>{if(x!=null)t[x].stage=Math.max(t[x].stage,STAGE(id))});
     const w=win(id);if(w==null)return;const s=S.sc[id];[[a,0],[b,1]].forEach(([x,j])=>{const r=t[x];r.p++;r.rf+=s[j];r.ra+=s[1-j];if(x===w)r.w++;else{r.l++;if(id!=='s0'&&id!=='s1')r.out=true}})});
-  const place={};const ch=win('f');if(ch!=null){place[ch]=1;place[lose('f')]=2}const t3=win('t3');if(t3!=null){place[t3]=3;place[lose('t3')]=4}
-  const SN=['','відборі','1/4','1/2','фіналі'];
+  const place={};const ch=win('f');if(ch!=null){place[ch]=1;place[lose('f')]=2}const t3=win('t');if(t3!=null){place[t3]=3;place[lose('t')]=4}
+  const SN=['','відборі','1/8','1/4','1/2','фіналі'];
   t.forEach(r=>{r.place=place[r.s];r.key=r.place?200-r.place:r.stage*10+(r.out?0:5);
     r.tag=r.place===1?['gold','Чемпіон']:r.place?['med',r.place+' місце']:r.out?['out','Вибув у '+SN[r.stage]]:['al',(lose('s0')===r.s||lose('s1')===r.s)?'Грає за 3 місце':'У грі']});
   t.sort((a,b)=>b.key-a.key||(b.rf-b.ra)-(a.rf-a.ra)||b.rf-a.rf||a.s-b.s);
@@ -427,7 +474,7 @@ function rTable(){
 /* ---------- команды ---------- */
 function rTeams(){
   $('#cupName').value=S.title;$('#cupName').disabled=!EDIT;$('#draw').disabled=$('#reset').disabled=!EDIT;
-  $('#teamsBox').innerHTML=S.teams.map((t,i)=>`<div style="--c:${col(i)}"><em>${i+1}</em><input id="tn${t.id}" data-i="${i}" maxlength="24" value="${esc(t.name)}" ${EDIT?'':'disabled'} aria-label="Команда, посів ${i+1}"><button data-mv="-1" data-i="${i}" ${i&&EDIT?'':'disabled'} aria-label="Підняти">↑</button><button data-mv="1" data-i="${i}" ${i<9?'':'disabled'} aria-label="Опустити" ${EDIT?'':'disabled'}>↓</button></div>`).join('');
+  $('#teamsBox').innerHTML=S.teams.map((t,i)=>`<div><em>${i+1}</em><input id="tn${t.id}" data-i="${i}" maxlength="24" value="${esc(t.name)}" ${EDIT?'':'disabled'} aria-label="Команда, посів ${i+1}"><button data-mv="-1" data-i="${i}" ${i&&EDIT?'':'disabled'} aria-label="Підняти">↑</button><button data-mv="1" data-i="${i}" ${i<19?'':'disabled'} aria-label="Опустити" ${EDIT?'':'disabled'}>↓</button></div>`).join('');
 }
 function rTitle(){const t=S.title||'CS2 CUP';$('#ititle').textContent=t;$('#htitle').textContent=t;$('#logo').innerHTML=t.split(/(CS2)/i).map(x=>/^cs2$/i.test(x)?`<span>${esc(x)}</span>`:esc(x)).join('');document.title=t+' — сітка плей-оф'}
 const hasScores=()=>Object.keys(S.sc).length>0;
@@ -441,13 +488,22 @@ $('#reset').addEventListener('click',e=>{if(!EDIT||!hasScores())return;if(pend==
 $('#cupName').addEventListener('input',e=>{if(!EDIT)return;S.title=e.target.value;save();rTitle()});
 
 /* ---------- вкладки ---------- */
-const TABS=['bracket','table','teams','format'];
+const TABS=['bracket','table','teams','maps','format'];
 function show(t,smooth){const el=document.getElementById('v-'+t);if(!el)return;el.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'})}
 function mark(t){document.querySelectorAll('nav [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t))}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;show(b.dataset.tab,true);try{history.replaceState(null,'','#'+b.dataset.tab)}catch(_){}});
 addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(TABS.includes(t))show(t,true)});
 const secObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)mark(e.target.id.slice(2))},{rootMargin:'-40% 0px -55% 0px'});
 TABS.forEach(t=>{const el=document.getElementById('v-'+t);el&&secObs.observe(el)});
+const revObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.remove('rv');revObs.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+let entered=false;
+// поява сайту після заставки: секції виїжджають, сітка збирається по раундах, лінії домальовуються
+function enter(){app.hidden=false;app.classList.add('on');if(entered){lines();return}entered=true;
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){document.querySelectorAll('section.v').forEach((el,i)=>{if(i){el.classList.add('rv');revObs.observe(el)}});
+    const b=$('#br'),l=$('#lines');b.classList.add('enter');l.classList.add('enter');setTimeout(()=>{b.classList.remove('enter');l.classList.remove('enter');lines()},1900)}
+  requestAnimationFrame(lines);const t=location.hash.slice(1);if(TABS.includes(t))show(t)}
+const jObs=()=>{let c='p';for(const h of document.querySelectorAll('#br h3'))if(h.getBoundingClientRect().top<230)c=h.dataset.h;document.querySelectorAll('#jump button').forEach(b=>b.classList.toggle('on',b.dataset.r===c))};
+addEventListener('scroll',()=>requestAnimationFrame(jObs),{passive:true});
 function renderAll(){rTitle();rBracket();rTable();rTeams()}
 
 /* =========================================================
@@ -549,18 +605,18 @@ function initScene(){
 }
 function loop(now){if(!running)return;tickFn&&tickFn(now);requestAnimationFrame(loop)}
 $('#go').addEventListener('click',()=>{if(exiting)return;exiting=true;
-  // Keep the original animated intro, then open the 20-team bracket directly.
-  setTimeout(()=>intro.classList.add('out'),180);
-  setTimeout(()=>{running=false;location.href='/20.html'},1120);
+  app.hidden=false;setTimeout(()=>intro.classList.add('out'),250);setTimeout(enter,700);
+  setTimeout(()=>{running=false;intro.hidden=true},1500);
 });
 $('#back').addEventListener('click',()=>{intro.hidden=false;intro.classList.remove('out');exiting=false;app.classList.remove('on');initScene.reset&&initScene.reset();requestAnimationFrame(()=>{initScene.fit&&initScene.fit();if(!running){running=true;requestAnimationFrame(loop)}})});
 
-function start(){
-  // The root page is only the intro screen; tournament data is loaded on /20.html.
-  try{initScene()}catch(e){$('#akfb').style.display='block'}
-  running=true;requestAnimationFrame(loop);
+function start(d){if(valid(d))S=unpack(d);setMode();renderAll();connect();jObs();
+  const go=()=>{try{initScene()}catch(e){$('#akfb').style.display='block'}};
+  // посилання з #розділом відкриває сайт одразу, без заставки
+  if(TABS.includes(location.hash.slice(1))){intro.hidden=true;enter();let made=false;$('#back').addEventListener('click',()=>{if(!made){made=true;go()}});return}
+  go();running=true;requestAnimationFrame(loop);
 }
-start();
+hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
 </body>
